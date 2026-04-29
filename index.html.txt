@@ -1,0 +1,544 @@
+// =============================
+// FULL MODERN FASHION STORE WEBSITE
+// Stack: React + React Router + Framer Motion + CSS
+// Style: Minimalistic Premium (Black & White)
+// =============================
+
+// =============================
+// File: package.json
+// =============================
+{
+  "name": "premium-fashion-store",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.3",
+    "framer-motion": "^11.0.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  }
+}
+
+// =============================
+// File: src/index.js
+// =============================
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./styles/global.css";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+// =============================
+// File: src/App.js
+// =============================
+
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Loader from "./components/Loader";
+
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
+import Men from "./pages/Men";
+import Women from "./pages/Women";
+import NewCollection from "./pages/NewCollection";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Account from "./pages/Account";
+
+function App() {
+  return (
+    <Router>
+      <Loader />
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/men" element={<Men />} />
+        <Route path="/women" element={<Women />} />
+        <Route path="/new" element={<NewCollection />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/account" element={<Account />} />
+      </Routes>
+
+      <Footer />
+    </Router>
+  );
+}
+
+export default App;
+
+// =============================
+// File: src/components/Navbar.js
+// =============================
+
+import React from "react";
+import { Link } from "react-router-dom";
+import "../styles/navbar.css";
+
+function Navbar() {
+  return (
+    <nav className="navbar">
+      <div className="logo">PREMIUM</div>
+
+      <div className="nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/shop">Shop</Link>
+        <Link to="/men">Men</Link>
+        <Link to="/women">Women</Link>
+        <Link to="/new">New</Link>
+        <Link to="/about">About</Link>
+        <Link to="/contact">Contact</Link>
+        <Link to="/cart">Cart</Link>
+        <Link to="/account">Account</Link>
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;
+
+// =============================
+// File: src/components/Footer.js
+// =============================
+
+import React from "react";
+import "../styles/footer.css";
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <p>© 2026 Premium Fashion Store</p>
+    </footer>
+  );
+}
+
+export default Footer;
+
+// =============================
+// File: src/components/Loader.js
+// =============================
+
+import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import "../styles/loader.css";
+
+function Loader() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!loading) return null;
+
+  return (
+    <motion.div
+      className="loader"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 0 }}
+      transition={{ delay: 1 }}
+    >
+      <h1>Loading...</h1>
+    </motion.div>
+  );
+}
+
+export default Loader;
+
+// =============================
+// File: src/components/ProductCard.js
+// =============================
+
+import React from "react";
+import { motion } from "framer-motion";
+import "../styles/product.css";
+
+function ProductCard({ name, price, image }) {
+  return (
+    <motion.div
+      className="product-card"
+      whileHover={{ scale: 1.05 }}
+      transition={{ duration: 0.3 }}
+    >
+      <div className="image-wrapper">
+        <img src={image} alt={name} />
+      </div>
+
+      <h3>{name}</h3>
+      <p>${price}</p>
+
+      <button>Add to cart</button>
+    </motion.div>
+  );
+}
+
+export default ProductCard;
+
+// =============================
+// File: src/pages/Home.js
+// =============================
+
+import React from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import "../styles/home.css";
+
+function Home() {
+  return (
+    <div className="home">
+      <motion.div
+        className="hero"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <h1>
+          Разработчики сайта — Матвей Сидоренко и Григорий Дубинка
+        </h1>
+
+        <Link to="/shop">
+          <button className="shop-btn">Shop Now</button>
+        </Link>
+      </motion.div>
+    </div>
+  );
+}
+
+export default Home;
+
+// =============================
+// File: src/pages/Shop.js
+// =============================
+
+import React from "react";
+import ProductCard from "../components/ProductCard";
+
+const products = [
+  {
+    name: "Black Hoodie",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"
+  },
+  {
+    name: "White T-Shirt",
+    price: 80,
+    image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b"
+  },
+  {
+    name: "Oversized Jacket",
+    price: 240,
+    image: "https://images.unsplash.com/photo-1542060748-10c28b62716b"
+  }
+];
+
+function Shop() {
+  return (
+    <div className="page">
+      <h2>Shop</h2>
+
+      <div className="grid">
+        {products.map((p, i) => (
+          <ProductCard key={i} {...p} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default Shop;
+
+// =============================
+// File: src/pages/Men.js
+// =============================
+
+import React from "react";
+
+function Men() {
+  return (
+    <div className="page">
+      <h2>Men Collection</h2>
+    </div>
+  );
+}
+
+export default Men;
+
+// =============================
+// File: src/pages/Women.js
+// =============================
+
+import React from "react";
+
+function Women() {
+  return (
+    <div className="page">
+      <h2>Women Collection</h2>
+    </div>
+  );
+}
+
+export default Women;
+
+// =============================
+// File: src/pages/NewCollection.js
+// =============================
+
+import React from "react";
+
+function NewCollection() {
+  return (
+    <div className="page">
+      <h2>New Collection</h2>
+    </div>
+  );
+}
+
+export default NewCollection;
+
+// =============================
+// File: src/pages/About.js
+// =============================
+
+import React from "react";
+
+function About() {
+  return (
+    <div className="page">
+      <h2>About Us</h2>
+      <p>
+        Premium minimalist fashion brand inspired by high-end design.
+      </p>
+    </div>
+  );
+}
+
+export default About;
+
+// =============================
+// File: src/pages/Contact.js
+// =============================
+
+import React from "react";
+import "../styles/form.css";
+
+function Contact() {
+  return (
+    <div className="page">
+      <h2>Contact</h2>
+
+      <form className="form">
+        <input type="text" placeholder="Name" />
+        <input type="email" placeholder="Email" />
+        <textarea placeholder="Message" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  );
+}
+
+export default Contact;
+
+// =============================
+// File: src/pages/Cart.js
+// =============================
+
+import React from "react";
+
+function Cart() {
+  return (
+    <div className="page">
+      <h2>Cart</h2>
+    </div>
+  );
+}
+
+export default Cart;
+
+// =============================
+// File: src/pages/Checkout.js
+// =============================
+
+import React from "react";
+
+function Checkout() {
+  return (
+    <div className="page">
+      <h2>Checkout</h2>
+    </div>
+  );
+}
+
+export default Checkout;
+
+// =============================
+// File: src/pages/Account.js
+// =============================
+
+import React from "react";
+
+function Account() {
+  return (
+    <div className="page">
+      <h2>User Account</h2>
+    </div>
+  );
+}
+
+export default Account;
+
+// =============================
+// File: src/styles/global.css
+// =============================
+
+body {
+  margin: 0;
+  font-family: Helvetica, Arial, sans-serif;
+  background: #ffffff;
+  color: #000000;
+}
+
+.page {
+  padding: 100px 40px;
+  min-height: 80vh;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+button {
+  background: black;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #333;
+}
+
+// =============================
+// File: src/styles/navbar.css
+// =============================
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: white;
+  border-bottom: 1px solid #eee;
+  z-index: 1000;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: black;
+}
+
+.nav-links a:hover {
+  opacity: 0.6;
+}
+
+// =============================
+// File: src/styles/footer.css
+// =============================
+
+.footer {
+  padding: 40px;
+  text-align: center;
+  border-top: 1px solid #eee;
+}
+
+// =============================
+// File: src/styles/product.css
+// =============================
+
+.product-card {
+  text-align: center;
+}
+
+.image-wrapper {
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  transition: 0.4s;
+}
+
+.image-wrapper:hover img {
+  transform: scale(1.1);
+  filter: brightness(70%);
+}
+
+// =============================
+// File: src/styles/home.css
+// =============================
+
+.home {
+  height: 100vh;
+  background-image: url("https://images.unsplash.com/photo-1445205170230-053b83016050");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 40px;
+}
+
+.shop-btn {
+  margin-top: 20px;
+}
+
+// =============================
+// File: src/styles/form.css
+// =============================
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 400px;
+}
+
+.form input,
+.form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+}
